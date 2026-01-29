@@ -1,0 +1,126 @@
+using dorotech_csharp_test.Business;
+using dorotech_csharp_test.Business.Services;
+using dorotech_csharp_test.DorotechApi.Dtos;
+using Microsoft.AspNetCore.Mvc;
+
+namespace dorotech_csharp_test.DorotechApi.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class LivroController : ControllerBase
+{
+    private readonly LivroService _livroService;
+
+    public LivroController(LivroService livroService)
+    {
+        _livroService = livroService;
+    }
+    
+
+
+    [HttpPost]
+    public async Task<ActionResult<LivroReadDto>> PostLivro([FromBody] LivroCreateDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        var livro = new Livro
+        {
+            Nome = dto.Nome,
+            Descricao = dto.Descricao,
+            Preco = dto.Preco,
+            Estoque = dto.Estoque
+        };
+
+        try
+        {
+            await _livroService.CreateLivro(livro);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+
+        var livroRead = new LivroReadDto
+        {
+            Id = livro.Id,
+            Nome = livro.Nome,
+            Descricao = livro.Descricao,
+            Preco = livro.Preco,
+            Estoque = livro.Estoque,
+            DataCadastro = livro.DataCadastro
+        };
+
+        return CreatedAtAction(nameof(GetLivroById), new { id = livroRead.Id }, livroRead);
+    }
+
+
+    
+    [HttpGet]
+    public async Task<ActionResult<List<LivroReadDto>>> GetLivros()
+    {
+        var livros = await _livroService.ObterTodoslivros();
+        var result = livros.Select(livro => new LivroReadDto
+        {
+            Id = livro.Id,
+            Nome = livro.Nome,
+            Descricao = livro.Descricao,
+            Preco = livro.Preco,
+            Estoque = livro.Estoque,
+            DataCadastro = livro.DataCadastro
+        }).ToList();
+
+        return result;
+    }
+    
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<LivroReadDto>> GetLivroById(Guid id)
+    {
+        var livro = await _livroService.ObterLivroPeloId(id);
+
+        if (livro == null)
+            return NotFound("Id Não encontrado");
+
+        var livroRead = new LivroReadDto
+        {
+            Id = livro.Id,
+            Nome = livro.Nome,
+            Descricao = livro.Descricao,
+            Preco = livro.Preco,
+            Estoque = livro.Estoque,
+            DataCadastro = livro.DataCadastro
+        };
+
+        return Ok(livroRead);
+    }
+    
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteLivro(Guid id)
+    {
+        try
+        {
+            await _livroService.Delete(id);
+            return Ok(); // HTTP 200 + objeto deletado
+        }
+        catch (Exception e)
+        {
+            return NotFound(e.Message);
+        }
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult> UpdateLivro(Guid id, [FromBody] Livro livroAtualizado)
+    {
+        try
+        {
+            var livro = await _livroService.Upadate(id, livroAtualizado);
+            return Ok();
+        }
+        catch (Exception e)
+        {
+            return NotFound(e.Message);
+        }
+    }
+}
