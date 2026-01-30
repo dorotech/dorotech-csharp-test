@@ -14,7 +14,7 @@ public class LivroService
     public async Task CreateLivro(Livro livro)
     {
         if (await _livroRepository.ExisteLivroComNome(livro.Nome))
-            throw new Exception("Livro já Cadastrado");
+            throw new InvalidOperationException("Livro já Cadastrado");
         {
             await _livroRepository.Adicionar(livro);
         }
@@ -34,9 +34,9 @@ public class LivroService
     }
     
 
-    public async Task Delete(Guid id)
+    public async Task<bool> Delete(Guid id)
     {
-        await _livroRepository.Delete(id);
+         return await _livroRepository.Delete(id);
     }
 
     public async Task<Livro> Upadate(Guid id, Livro livroAtualizado)

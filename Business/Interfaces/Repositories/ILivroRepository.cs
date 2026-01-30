@@ -6,6 +6,6 @@ public interface ILivroRepository
     Task<bool> ExisteLivroComNome(string livroNome);
     Task Adicionar(Livro livro);
     Task<Livro?> ObterLivroPeloId(Guid id);
-    Task<Livro> Delete(Guid id);
+    Task<bool> Delete(Guid id);
     Task<Livro> Update(Guid id, Livro livroAtualizado);
 }

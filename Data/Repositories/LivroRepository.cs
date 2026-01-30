@@ -37,15 +37,15 @@ public class LivroRepository : ILivroRepository
         return await _context.Livros.FindAsync(id);
     }
 
-    public async Task<Livro> Delete(Guid id)
+    public async Task<bool> Delete(Guid id)
     { 
         var livro = await _context.Livros.FindAsync(id);
         if (livro == null)
-            throw new Exception("Livro Não encontrado");
+            return false;
         
         _context.Livros.Remove(livro); //remove o livro 
         await _context.SaveChangesAsync(); //Salva no Banco 
-        return livro;
+        return true;
     }
 
     public async Task<Livro> Update(Guid id, Livro livroAtualizado)
