@@ -76,11 +76,16 @@ public class LivroController : ControllerBase
     [AllowAnonymous] 
     public async Task<ActionResult<LivroReadDto>> GetLivroById(Guid id)
     {
-        var livro = await _livroService.ObterLivroPeloId(id);
-
         if (id == Guid.Empty)
-            return BadRequest("Id Não encontrado");
-
+            return BadRequest("Id Invalido");
+        
+        var livro = await _livroService.ObterLivroPeloId(id);
+        
+        if (livro == null)
+        {
+            return NotFound("Livro nao encontrado");
+        }
+        
         var livroRead = new LivroReadDto
         {
             Id = livro.Id,
@@ -115,12 +120,17 @@ public class LivroController : ControllerBase
 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
-    public async Task<ActionResult> UpdateLivro(Guid id, [FromBody] Livro livroAtualizado)
+    public async Task<ActionResult> UpdateLivro(Guid id, [FromBody]  Livro dto)
     {
+        if (id == Guid.Empty)
+        {
+            return BadRequest("ID invalido");
+        }
         try
         {
-            var livro = await _livroService.Upadate(id, livroAtualizado);
-            return Ok();
+            var livro = await _livroService.Upadate(id, dto);
+            return NoContent(); //204 A operação foi realizada com sucesso,
+                                // mas não há conteúdo para retornar.”
         }
         catch (Exception e)
         {
