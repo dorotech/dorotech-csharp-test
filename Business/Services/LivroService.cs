@@ -19,28 +19,38 @@ public class LivroService
             await _livroRepository.Adicionar(livro);
         }
     }
-    
+
 
     public async Task<IEnumerable<Livro>> ObterTodoslivros()
     {
         return await _livroRepository.ObeterTodosLivros();
     }
-    
-    
+
 
     public async Task<Livro?> ObterLivroPeloId(Guid id)
     {
-       return await _livroRepository.ObterLivroPeloId(id);
+        return await _livroRepository.ObterLivroPeloId(id);
     }
-    
 
-    public async Task<bool> Delete(Guid id)
+
+    public async Task Delete(Guid id)
     {
-         return await _livroRepository.Delete(id);
+        var deleted = await _livroRepository.Delete(id);
+        if (!deleted)
+        {
+            throw new KeyNotFoundException("livro nao encontrado");
+        }
+        
     }
 
     public async Task<Livro> Upadate(Guid id, Livro livroAtualizado)
     {
-        return await _livroRepository.Update(id, livroAtualizado);
+        var livro = await _livroRepository.Update(id, livroAtualizado);
+        if (livro == null)
+        {
+            throw new KeyNotFoundException("Livro Não encontrado");
+        }
+
+        return livro;
     }
 }
