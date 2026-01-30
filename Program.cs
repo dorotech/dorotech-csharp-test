@@ -4,6 +4,7 @@ using dorotech_csharp_test.Business.Interfaces.Repositories;
 using dorotech_csharp_test.Business.Services;
 using dorotech_csharp_test.Data.Context;
 using dorotech_csharp_test.Data.Repositories;
+using dorotech_csharp_test.Data.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -107,5 +108,13 @@ app.UseSwaggerUI(c =>
 });
 
 app.MapControllers();
+
+
+// Popula o banco de dados com uma massa inicial de livros para facilitar testes e validação da API
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<DorotechContext>();
+    SeedData.Initialize(context);
+}
 
 app.Run();
