@@ -19,6 +19,7 @@ public class LivroController : ControllerBase
 
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<LivroReadDto>> PostLivro([FromBody] LivroCreateDto dto)
     {
         var livro = new Livro
@@ -53,6 +54,7 @@ public class LivroController : ControllerBase
 
 
     [HttpGet]
+    [AllowAnonymous] // permite acesso publico
     public async Task<ActionResult<List<LivroReadDto>>> GetLivros()
     {
         var livros = await _livroService.ObterTodoslivros();
@@ -71,6 +73,7 @@ public class LivroController : ControllerBase
 
 
     [HttpGet("{id}")]
+    [AllowAnonymous] 
     public async Task<ActionResult<LivroReadDto>> GetLivroById(Guid id)
     {
         var livro = await _livroService.ObterLivroPeloId(id);
@@ -93,19 +96,25 @@ public class LivroController : ControllerBase
 
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult> DeleteLivro(Guid id)
     {
         if (id == Guid.Empty)
             return BadRequest("ID invalido");
 
-        var deleted = await _livroService.Delete(id); // chama a service
-
-        if (!deleted)
-            return NotFound("Livro nao encontrado");
-        return NoContent();
+        try
+        {
+            await _livroService.Delete(id);
+            return NoContent(); //204 sucesso 
+        }
+        catch (KeyNotFoundException e)
+        {
+           return NotFound(e.Message); // 404 nao encontrado
+        }
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult> UpdateLivro(Guid id, [FromBody] Livro livroAtualizado)
     {
         try

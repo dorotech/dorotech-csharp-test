@@ -48,14 +48,11 @@ public class LivroRepository : ILivroRepository
         return true;
     }
 
-    public async Task<Livro> Update(Guid id, Livro livroAtualizado)
+    public async Task<Livro?> Update(Guid id, Livro livroAtualizado)
     {
         var livro = await _context.Livros.FindAsync(id);
         if (livro == null)
-        {
-            throw new Exception("Livro não encontrado");
-        }
-        
+            return null;
         
         livro.Nome = livroAtualizado.Nome;
         livro.Descricao = livroAtualizado.Descricao;
