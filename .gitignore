@@ -11,6 +11,7 @@ out/
 .vscode/
 
 # Arquivos de log e temporários
+/Logs
 *.log
 *.tmp
 *.temp
