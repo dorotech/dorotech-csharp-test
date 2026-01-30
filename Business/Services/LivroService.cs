@@ -28,10 +28,13 @@ public class LivroService
     }
 
 
-    public async Task<IEnumerable<Livro>> ObterTodoslivros()
+    public async Task<IEnumerable<Livro>> ObterTodoslivros( int page, int pageSize, string? nome)
     {
         _logger.LogInformation("Consulta de todos os livros");
-        return await _livroRepository.ObeterTodosLivros();
+        return (await _livroRepository.ObeterTodosLivros())
+            .OrderBy(l => l.Nome)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize);
     }
 
 

@@ -55,9 +55,12 @@ public class LivroController : ControllerBase
 
     [HttpGet]
     [AllowAnonymous] // permite acesso publico
-    public async Task<ActionResult<List<LivroReadDto>>> GetLivros()
+    public async Task<ActionResult<List<LivroReadDto>>> GetLivros(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        [FromQuery] string? nome = null)
     {
-        var livros = await _livroService.ObterTodoslivros();
+        var livros = await _livroService.ObterTodoslivros(page, pageSize, nome);
         var result = livros.Select(livro => new LivroReadDto
         {
             Id = livro.Id,
@@ -68,7 +71,7 @@ public class LivroController : ControllerBase
             DataCadastro = livro.DataCadastro
         }).ToList();
 
-        return result;
+        return Ok (result);
     }
 
 
