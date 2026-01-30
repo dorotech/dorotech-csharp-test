@@ -31,3 +31,6 @@ packages/
 
 # Publicação e publicação local
 publish/
+
+# Configurações locais (NÃO subir)
+appsettings.Development.json
