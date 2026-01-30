@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text;
 using dorotech_csharp_test.Business.Interfaces.Repositories;
 using dorotech_csharp_test.Business.Services;
@@ -36,6 +37,11 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new() { Title = "DoroTech API", Version = "v1" });
+    
+    // Lê os comentários XML
+    var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+    c.IncludeXmlComments(xmlPath);
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
