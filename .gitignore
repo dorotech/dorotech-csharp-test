@@ -1,0 +1,36 @@
+# Build e pastas temporárias
+bin/
+obj/
+out/
+
+# Configurações da IDE Rider
+.idea/
+*.sln.iml
+
+# Configurações do Visual Studio Code
+.vscode/
+
+# Arquivos de log e temporários
+/Logs
+*.log
+*.tmp
+*.temp
+
+# Configurações do sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos de backup do Visual Studio
+*.user
+*.suo
+
+# Arquivos de pacotes NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Publicação e publicação local
+publish/
+
+# Configurações locais (NÃO subir)
+appsettings.Development.json

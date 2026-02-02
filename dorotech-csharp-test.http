@@ -1,0 +1,6 @@
+@dorotech_csharp_test_HostAddress = http://localhost:5166
+
+GET {{dorotech_csharp_test_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,97 +1,217 @@
-## Desafio para Back-end Developer na DoroTech - C# .NET
+# 📚 DoroTech – API de Gerenciamento de Livros
 
-#### Requisitos Gerais:
+API REST desenvolvida em **C# com ASP.NET Core (.NET 8)** como solução para o **Desafio Back-end Developer da DoroTech**.
 
-Uma livraria da cidade teve um aumento no número de seus exemplares e está com um problema para identificar todos os livros que possui em estoque. 
-Para ajudar a livraria foi solicitado a você desenvolver uma aplicação web para gerenciar estes exemplares. Requisitos:
+O projeto tem como objetivo auxiliar uma livraria no gerenciamento de seus livros em estoque, permitindo **consulta, cadastro, edição e exclusão**, com persistência em banco de dados, autenticação JWT e documentação via Swagger.
 
+---
 
-* O sistema deverá mostrar todos os livros cadastrados ordenados de forma ascendente pelo nome.
-* Ao persistir, validar se o livro já foi cadastrado.
-* O sistema deverá permitir consultar, criar, editar e excluir um livro.
-* Os livros devem ser persistidos em um banco de dados.
-* Criar algum mecanismo de log de registro e de erro.
+## 🛠️ Tecnologias Utilizadas
 
-#### Requisitos Técnicos:
+- **C#**
+- **ASP.NET Core Web API (.NET 8)**
+- **Entity Framework Core**
+- **MySQL**
+- **JWT (JSON Web Token)**
+- **Swagger / OpenAPI**
+- **Serilog (logs de registro e erro)**
+- **Injeção de Dependência**
+- **Padrões Repository e Service**
+- **Princípios SOLID e Clean Code**
 
-* Configurar o Swagger na aplicação (fundamental), pois será usado para testes.
-* Incluir mecanismo de autenticação no Swagger, usando Token JWT (Bearer).
-* Para a persistência dos dados deve ser utilizado o Entity Framework.
-* Como banco de dados, pode ser usado MySQL, PostgreSQL ou SQL Server.
-* Utilizar migrations ou Gerar Scripts e disponibilizá-los um uma pasta.
-* Incluir git.ignore no repositório para não subir arquivos de compilação.
+---
 
+## 🎯 Enunciado do Desafio
 
-#### Observações:
-* O sistema deverá ser desenvolvido na plataforma .NET com C#.
-	(preferêncialmente 5.0+, caso for usado outra versão, informar no pull-request)
-* Deve conter autenticação com dois níveis de acesso, um administrador e um público, o usuário de nível 
-	público não terá autenticação, ou seja, terá acesso livre a consulta de livros
-* Atenção aos princípio do SOLID.
-* Não é necessária a criação de front-end, o teste será feito pelo Swagger UI.
+Uma livraria da cidade teve um aumento no número de seus exemplares e está com dificuldades para identificar todos os livros em estoque.  
+Foi solicitado o desenvolvimento de uma aplicação web para gerenciar esses livros.
 
-#### Diferenciais do desafio:
-* Aplicação das boas práticas do DDD, TDD, Design Patterns, SOLID e Clean Code.
-* A modelagem dos dados não será fornecida, de propósito. Desejamos avaliar a sua capacidade de abstração.
-* A API deverá realizar tratamento de entrada de dados e retornar códigos de erro quando aplicáveis.
-* Criar massa de dados para que seja possível verificar o funcionamento das lógicas propostas.
-* Incluir parâmetros de paginação e campos de filtro nos métodos de consulta (GET).
-* Documentar, via código-fonte, os campos, parâmetros e dados de retorno da API para exibição no Swagger.
+### Requisitos Funcionais
+- Listar todos os livros cadastrados ordenados de forma ascendente pelo nome
+- Validar se o livro já está cadastrado ao persistir
+- Permitir consultar, criar, editar e excluir livros
+- Persistir os dados em banco de dados
+- Criar mecanismo de log de registros e erros
 
+---
 
-## Como deverá ser entregue:
+## ✅ Atendimento aos Requisitos
 
-    1. Faça um fork deste repositório;
-    2. Realize o teste;
-    3. Adicione seu currículo na raiz do repositório;
-    4. Envie-nos o PULL-REQUEST para que seja avaliado.
+### Requisitos Gerais
 
+| Requisito | Implementação |
+|---------|---------------|
+| Listagem ordenada por nome | ✅ Implementado |
+| Validação de duplicidade | ✅ Implementado |
+| CRUD completo | ✅ Implementado |
+| Persistência em banco de dados | ✅ Implementado |
+| Logs de registro e erro | ✅ Serilog |
 
+### Requisitos Técnicos
 
-## C# Back-end Challenge (English)
+| Requisito | Implementação |
+|---------|---------------|
+| Swagger configurado | ✅ Swagger + XML Comments |
+| Autenticação JWT (Bearer) | ✅ Implementado |
+| Entity Framework Core | ✅ Utilizado |
+| Banco de dados | ✅ MySQL |
+| Migrations / Scripts | ✅ EF Core |
+| `.gitignore` | ✅ Incluído |
 
-#### General requirements:
+---
 
-A bookstore in town has had an increase in the number of its copies and is having a problem identifying all the books it has in stock.
-To help the bookstore, you were asked to develop a web application to manage these copies. Requirements:
+## 🔐 Autenticação e Autorização
 
+A API utiliza **JWT (Bearer Token)** para autenticação.
 
-* The system should show all registered books sorted in ascending order by name.
-* When persisting, validate if the book has already been registered.
-* The system should allow consulting, creating, editing and deleting books.
-* Books must be persisted in a database.
-* Create some logging and error logging mechanism.
+### Níveis de acesso
+- **Administrador (Admin)**
+    - Criar livros
+    - Atualizar livros
+    - Excluir livros
+- **Usuário Público**
+    - Listar livros
+    - Buscar livro por ID
+    - Não requer autenticação
 
-#### Technical requirements:
-
-* Configure Swagger in the application (fundamental), as it will be used for testing.
-* Include authentication mechanism in Swagger, using JWT Token (Bearer).
-* For data persistence, Entity Framework must be used.
-* As a database, MySQL, PostgreSQL or SQL Server can be used.
-* Use migrations or Generate Scripts and make them available in a folder.
-* Include git.ignore in the repository to avoid uploading deployment files.
-
-
-#### Comments:
-* The system must be developed on the .NET platform with C#.
-(preferably 5.0+, if another version is used, inform the pull-request)
-* Must contain authentication with two levels of access, an administrator and a public, user level
-public will not have authentication, that is, it will have free access to consult books
-* Attention to the principles of SOLID.
-* No front-end creation required, testing will be done by Swagger UI.
-
-#### Challenge differentials:
-* Application of DDD, TDD, Design Patterns, SOLID and Clean Code best practices.
-* Data modeling will not be provided on purpose. We wish to assess your capacity for abstraction.
-* The API must perform data entry handling and return error codes when applicable.
-* Create mass of data so that it is possible to verify the functioning of the proposed logics.
-* Include pagination parameters and filter fields in query (GET) methods.
-* Document, via source code, the API fields, parameters and return data for display in Swagger.
+No Swagger UI, utilize o botão **Authorize** e informe:
+Bearer {seu_token_jwt}
 
 
-## How it should be delivered:
+---
 
-    1. Fork this repository;
-    2. Carry out the test;
-    3. Add your CV to the repository root;
-    4. Send us the PULL-REQUEST to be evaluated.
+## 🏗️ Arquitetura da Aplicação
+
+A aplicação foi desenvolvida seguindo princípios de **SOLID**, **Clean Code** e separação de responsabilidades.
+
+ontroller
+↓
+Service (Regras de Negócio)
+↓
+Repository (Acesso a Dados)
+↓
+Entity Framework Core (DbContext)
+↓
+Banco de Dados MySQL
+
+
+
+### Estrutura em Camadas
+- **Controller**: recebe requisições HTTP e retorna respostas apropriadas
+- **Service**: contém regras de negócio e validações
+- **Repository**: responsável pelo acesso ao banco de dados
+- **DTOs**: controlam entrada e saída de dados
+- **Seed**: criação de massa inicial de dados
+
+---
+
+## 📦 Entidade Principal
+
+### Livro
+
+| Campo | Tipo |
+|------|------|
+| Id | Guid |
+| Nome | string |
+| Descricao | string |
+| Preco | decimal |
+| Estoque | int |
+| DataCadastro | DateTime |
+
+---
+
+## 🚀 Endpoints da API
+
+### ➕ Criar Livro
+`POST /api/livro`  
+🔒 **Admin**
+
+- Valida se já existe livro com o mesmo nome
+- Retorna `409 Conflict` em caso de duplicidade
+
+---
+
+### 📄 Listar Livros
+`GET /api/livro`
+
+- Ordenação ascendente por nome
+- Paginação (`page`, `pageSize`)
+- Filtro opcional por nome
+
+---
+
+### 🔍 Buscar Livro por ID
+`GET /api/livro/{id}`
+
+- Retorna `400` para ID inválido
+- Retorna `404` caso não encontrado
+
+---
+
+### ✏️ Atualizar Livro
+`PUT /api/livro/{id}`  
+🔒 **Admin**
+
+- Atualiza apenas se o livro existir
+- Retorna `204 No Content`
+
+---
+
+### 🗑️ Remover Livro
+`DELETE /api/livro/{id}`  
+🔒 **Admin**
+
+- Remove o livro do banco de dados
+- Retorna `404` caso não encontrado
+
+---
+
+## 🧪 Massa de Dados (Seed)
+
+Ao iniciar a aplicação, o banco de dados é populado automaticamente com dados iniciais para facilitar testes e validação da API.
+
+```csharp
+SeedData.Initialize(context);
+
+
+⚙️ Configuração do Banco de Dados
+No arquivo appsettings.json:
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "server=localhost;database=dorotech_db;user=root;password=senha"
+  }
+}
+Banco utilizado: MySQL 8
+
+
+▶️ Como Executar o Projeto
+dotnet restore
+dotnet run
+
+Acesse o Swagger em: 
+http://localhost:5166
+
+🧠 Boas Práticas Aplicadas
+
+Separação clara de responsabilidades
+
+Uso de interfaces para desacoplamento
+
+Regras de negócio centralizadas na camada de serviço
+
+Tratamento adequado de erros HTTP
+
+Logs estruturados de informação e erro
+
+Código preparado para manutenção e evolução
+
+
+👨‍💻 Autor
+
+Gabriel Carvalho
+Back-end Developer
+C# | .NET | APIs REST | SQL
+
+
+
