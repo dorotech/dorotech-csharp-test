@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "0xzHNt2iYCZ6km0GNRAXDATF+1kGyq+AEXuoA6TdJxg=",
+  "Source": "DoroTech.BookStore.API",
+  "BasePath": "_content/DoroTech.BookStore.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

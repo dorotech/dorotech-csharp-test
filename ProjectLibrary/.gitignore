@@ -1,0 +1,36 @@
+# Build results
+bin/
+obj/
+
+# SQLite files (não vamos mais usar)
+*.db
+*.sqlite
+*.sqlite3
+
+# Publish output
+publish/
+out/
+
+# VS / JetBrains
+.vs/
+.vscode/
+.idea/
+
+# User-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+appsettings.Development.json
+appsettings.Local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
