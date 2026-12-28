@@ -11,6 +11,8 @@ public class LivrariaDbContext : DbContext
 
     public DbSet<Livro> Livros => Set<Livro>();
 
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Livro>(entidade =>
@@ -31,6 +33,18 @@ public class LivrariaDbContext : DbContext
             entidade.HasIndex(l => l.Titulo);
 
             entidade.HasData(DadosIniciais.Livros);
+        });
+
+        modelBuilder.Entity<Usuario>(entidade =>
+        {
+            entidade.ToTable("Usuarios");
+            entidade.HasKey(u => u.Id);
+
+            entidade.Property(u => u.Email).IsRequired().HasMaxLength(200);
+            entidade.Property(u => u.SenhaHash).IsRequired().HasMaxLength(500);
+            entidade.Property(u => u.Perfil).IsRequired().HasMaxLength(50);
+
+            entidade.HasIndex(u => u.Email).IsUnique();
         });
     }
 }
