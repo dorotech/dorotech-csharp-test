@@ -1,97 +1,90 @@
-## Desafio para Back-end Developer na DoroTech - C# .NET
+# Bookstore API - Desafio Back-end DoroTech
 
-#### Requisitos Gerais:
+API REST desenvolvida em **C# / .NET 8.0** para gerenciamento de estoque de livros, utilizando Entity Framework Core, PostgreSQL, autenticacao JWT e documentacao interativa via Swagger.
 
-Uma livraria da cidade teve um aumento no número de seus exemplares e está com um problema para identificar todos os livros que possui em estoque. 
-Para ajudar a livraria foi solicitado a você desenvolver uma aplicação web para gerenciar estes exemplares. Requisitos:
+## Stack e bibliotecas
 
+- **.NET 8.0** (ASP.NET Core Web API)
+- **Entity Framework Core 8** + **Npgsql** (PostgreSQL 16)
+- **JWT Bearer** (autenticacao com acesso publico para leitura e perfil `Admin` para escrita)
+- **Swagger / Swashbuckle** (com suporte a Bearer Token e comentarios XML)
+- **Serilog** (logs estruturados no console e em arquivo diario em `logs/`)
+- **xUnit + Moq** (testes unitarios de dominio e servicos)
+- **Docker / Docker Compose**
 
-* O sistema deverá mostrar todos os livros cadastrados ordenados de forma ascendente pelo nome.
-* Ao persistir, validar se o livro já foi cadastrado.
-* O sistema deverá permitir consultar, criar, editar e excluir um livro.
-* Os livros devem ser persistidos em um banco de dados.
-* Criar algum mecanismo de log de registro e de erro.
+## Estrutura do projeto
 
-#### Requisitos Técnicos:
+```text
+src/
+  Bookstore.Domain/          Entidade Book, excecoes de dominio e contrato IBookRepository
+  Bookstore.Application/     DTOs, validacoes de entrada e BookService (regras de negocio)
+  Bookstore.Infrastructure/  AppDbContext, Fluent API, Migrations, DbSeeder e BookRepository
+  Bookstore.Api/             Controllers, JWT, ExceptionHandlingMiddleware, Swagger e Serilog
+tests/
+  Bookstore.Tests/           Testes unitarios (Book e BookService)
+scripts/
+  init.sql                   Script SQL idempotente gerado a partir das migrations do EF Core
+```
 
-* Configurar o Swagger na aplicação (fundamental), pois será usado para testes.
-* Incluir mecanismo de autenticação no Swagger, usando Token JWT (Bearer).
-* Para a persistência dos dados deve ser utilizado o Entity Framework.
-* Como banco de dados, pode ser usado MySQL, PostgreSQL ou SQL Server.
-* Utilizar migrations ou Gerar Scripts e disponibilizá-los um uma pasta.
-* Incluir git.ignore no repositório para não subir arquivos de compilação.
+## Como executar
 
+### Opcao 1: Docker Compose (mais rapido)
 
-#### Observações:
-* O sistema deverá ser desenvolvido na plataforma .NET com C#.
-	(preferêncialmente 5.0+, caso for usado outra versão, informar no pull-request)
-* Deve conter autenticação com dois níveis de acesso, um administrador e um público, o usuário de nível 
-	público não terá autenticação, ou seja, terá acesso livre a consulta de livros
-* Atenção aos princípio do SOLID.
-* Não é necessária a criação de front-end, o teste será feito pelo Swagger UI.
+Sobe o banco PostgreSQL 16 e a API juntos. Na inicializacao, a API aplica as migrations e popula 10 livros iniciais automaticamente (se a tabela estiver vazia):
 
-#### Diferenciais do desafio:
-* Aplicação das boas práticas do DDD, TDD, Design Patterns, SOLID e Clean Code.
-* A modelagem dos dados não será fornecida, de propósito. Desejamos avaliar a sua capacidade de abstração.
-* A API deverá realizar tratamento de entrada de dados e retornar códigos de erro quando aplicáveis.
-* Criar massa de dados para que seja possível verificar o funcionamento das lógicas propostas.
-* Incluir parâmetros de paginação e campos de filtro nos métodos de consulta (GET).
-* Documentar, via código-fonte, os campos, parâmetros e dados de retorno da API para exibição no Swagger.
+```bash
+docker compose up --build
+```
 
+Swagger disponivel em: `http://localhost:8080/swagger`
 
-## Como deverá ser entregue:
+### Opcao 2: Localmente com .NET 8 SDK
 
-    1. Faça um fork deste repositório;
-    2. Realize o teste;
-    3. Adicione seu currículo na raiz do repositório;
-    4. Envie-nos o PULL-REQUEST para que seja avaliado.
+1. Garanta um banco PostgreSQL disponivel e configure a connection string em `src/Bookstore.Api/appsettings.Development.json` (arquivo ignorado no Git) ou na variavel de ambiente `ConnectionStrings__DefaultConnection`:
 
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=bookstore;Username=postgres;Password=postgres"
+  }
+}
+```
 
+2. Execute a API:
 
-## C# Back-end Challenge (English)
+```bash
+dotnet run --project src/Bookstore.Api
+```
 
-#### General requirements:
+As migrations e o seed inicial rodam automaticamente ao iniciar. Caso prefira criar a estrutura manualmente no banco, o script SQL esta em `scripts/init.sql`.
 
-A bookstore in town has had an increase in the number of its copies and is having a problem identifying all the books it has in stock.
-To help the bookstore, you were asked to develop a web application to manage these copies. Requirements:
+## Autenticacao no Swagger
 
+A consulta de livros e publica (nao exige autenticacao). As operacoes de criacao, edicao e exclusao exigem token JWT com perfil `Admin`.
 
-* The system should show all registered books sorted in ascending order by name.
-* When persisting, validate if the book has already been registered.
-* The system should allow consulting, creating, editing and deleting books.
-* Books must be persisted in a database.
-* Create some logging and error logging mechanism.
+1. Execute `POST /api/auth/login` com as credenciais de teste:
+   - **Username:** `admin`
+   - **Password:** `DoroTech@2026`
+2. Copie o valor de `accessToken` retornado.
+3. Clique em **Authorize** no topo do Swagger, cole apenas o token (sem o prefixo `Bearer `) e confirme.
 
-#### Technical requirements:
+## Endpoints
 
-* Configure Swagger in the application (fundamental), as it will be used for testing.
-* Include authentication mechanism in Swagger, using JWT Token (Bearer).
-* For data persistence, Entity Framework must be used.
-* As a database, MySQL, PostgreSQL or SQL Server can be used.
-* Use migrations or Generate Scripts and make them available in a folder.
-* Include git.ignore in the repository to avoid uploading deployment files.
+| Metodo | Rota | Acesso | Descricao |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/login` | Publico | Gera o token JWT de administrador |
+| `GET` | `/api/books` | Publico | Lista livros ordenados de forma ascendente pelo titulo, com paginacao e filtros (`title`, `author`, `category`, `onlyInStock`, `page`, `pageSize`) |
+| `GET` | `/api/books/{id}` | Publico | Retorna os detalhes de um livro pelo ID |
+| `POST` | `/api/books` | Admin (JWT) | Cadastra um novo livro (valida entrada e bloqueia duplicidade por ISBN ou Titulo + Autor retornando `409 Conflict`) |
+| `PUT` | `/api/books/{id}` | Admin (JWT) | Atualiza um livro existente (impede colisao de duplicidade com outros registros) |
+| `DELETE` | `/api/books/{id}` | Admin (JWT) | Remove um livro do estoque |
 
+## Testes automatizados
 
-#### Comments:
-* The system must be developed on the .NET platform with C#.
-(preferably 5.0+, if another version is used, inform the pull-request)
-* Must contain authentication with two levels of access, an administrator and a public, user level
-public will not have authentication, that is, it will have free access to consult books
-* Attention to the principles of SOLID.
-* No front-end creation required, testing will be done by Swagger UI.
+```bash
+dotnet test
+```
 
-#### Challenge differentials:
-* Application of DDD, TDD, Design Patterns, SOLID and Clean Code best practices.
-* Data modeling will not be provided on purpose. We wish to assess your capacity for abstraction.
-* The API must perform data entry handling and return error codes when applicable.
-* Create mass of data so that it is possible to verify the functioning of the proposed logics.
-* Include pagination parameters and filter fields in query (GET) methods.
-* Document, via source code, the API fields, parameters and return data for display in Swagger.
+## Logs
 
-
-## How it should be delivered:
-
-    1. Fork this repository;
-    2. Carry out the test;
-    3. Add your CV to the repository root;
-    4. Send us the PULL-REQUEST to be evaluated.
+Os logs de requisicoes, eventos de negocio e erros tratados/nao tratados sao gravados no console e em arquivos diarios na pasta `logs/bookstore-YYYYMMDD.log`.

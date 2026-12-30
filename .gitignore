@@ -485,3 +485,4 @@ $RECYCLE.BIN/
 
 logs/
 src/Bookstore.Api/appsettings.Development.json
+.vscode/

@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/logs/
+.git/
+.vs/
+.vscode/
+**/appsettings.Development.json
+*.md
+*.pdf
