@@ -4,10 +4,8 @@ using Bookstore.Domain.Entities;
 namespace Bookstore.Application.Books;
 
 /// <summary>Dados para cadastrar ou editar um livro.</summary>
-/// <remarks>
-/// Ano e quantidade são anuláveis para que [Required] perceba a ausência do campo;
-/// sem isso, um campo não enviado viraria 0. ISBN e ano máximo são validados no domínio.
-/// </remarks>
+// Ano e quantidade são anuláveis para que [Required] perceba a ausência do campo;
+// sem isso, um campo não enviado viraria 0. ISBN e ano máximo são validados no domínio.
 public class BookRequest
 {
     /// <summary>Título do livro.</summary>

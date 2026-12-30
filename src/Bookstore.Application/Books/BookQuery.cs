@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bookstore.Application.Books;
@@ -30,10 +31,12 @@ public class BookQuery : IValidatableObject
     public bool? InStock { get; set; }
 
     /// <summary>Página desejada, a partir de 1.</summary>
+    [DefaultValue(1)]
     [Range(1, MaxPage, ErrorMessage = "A página deve estar entre {1} e {2}.")]
     public int Page { get; set; } = 1;
 
     /// <summary>Itens por página, de 1 a 100.</summary>
+    [DefaultValue(10)]
     [Range(1, 100, ErrorMessage = "O tamanho da página deve estar entre {1} e {2}.")]
     public int PageSize { get; set; } = 10;
 

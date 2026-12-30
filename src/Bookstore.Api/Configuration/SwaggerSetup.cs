@@ -1,3 +1,4 @@
+using Bookstore.Application.Books;
 using Microsoft.OpenApi;
 
 namespace Bookstore.Api.Configuration;
@@ -17,6 +18,10 @@ public static class SwaggerSetup
                 Description = "Gerencia o estoque de livros de uma livraria. A consulta é pública; "
                     + "cadastrar, editar e excluir exige login de administrador."
             });
+
+            // Comentários /// dos controllers (Api) e dos dados de entrada e saída (Application).
+            options.IncludeXmlComments(typeof(Program).Assembly, includeControllerXmlComments: true);
+            options.IncludeXmlComments(typeof(BookRequest).Assembly);
 
             options.AddSecurityDefinition(BearerScheme, new OpenApiSecurityScheme
             {
