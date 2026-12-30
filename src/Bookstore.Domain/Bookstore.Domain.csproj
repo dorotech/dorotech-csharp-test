@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sem pacotes e sem referências: o domínio não conhece EF Core nem ASP.NET. -->
+
+</Project>

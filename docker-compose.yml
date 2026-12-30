@@ -1,0 +1,24 @@
+# Banco de dados apenas para desenvolvimento local.
+services:
+  postgres:
+    # Imagem Debian (e não Alpine): a ordenação de acentos depende do locale en_US.utf8.
+    image: postgres:18.7-trixie
+    container_name: bookstore-postgres
+    environment:
+      POSTGRES_DB: bookstore
+      POSTGRES_USER: bookstore
+      POSTGRES_PASSWORD: bookstore_dev_only
+    ports:
+      # Só aceita conexões da própria máquina.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # A partir do PostgreSQL 18 o volume é montado em /var/lib/postgresql (sem /data).
+      - bookstore-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookstore -d bookstore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bookstore-data:
