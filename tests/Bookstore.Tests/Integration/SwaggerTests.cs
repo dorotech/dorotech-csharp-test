@@ -1,28 +1,31 @@
 using System.Net;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
+using System.Text.Json;
 
 namespace Bookstore.Tests.Integration;
 
-/// <summary>Garante que a aplicação sobe e publica o documento do Swagger.</summary>
-public class SwaggerTests : IClassFixture<WebApplicationFactory<Program>>
+/// <summary>Garante que a aplicação sobe e publica o Swagger com autenticação Bearer.</summary>
+public class SwaggerTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
-
-    public SwaggerTests(WebApplicationFactory<Program> factory)
+    [Fact]
+    public async Task SwaggerUi_IsAvailable()
     {
-        _factory = factory.WithWebHostBuilder(host => host.UseEnvironment("Testing"));
-    }
-
-    [Theory]
-    [InlineData("/swagger/v1/swagger.json")]
-    [InlineData("/swagger/index.html")]
-    public async Task Swagger_IsAvailable(string url)
-    {
-        using var client = _factory.CreateClient();
-
-        var response = await client.GetAsync(url);
+        var response = await factory.CreateClient().GetAsync("/swagger/index.html");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Document_DeclaresBearerAuthentication()
+    {
+        var json = await factory.CreateClient().GetStringAsync("/swagger/v1/swagger.json");
+        using var document = JsonDocument.Parse(json);
+
+        var scheme = document.RootElement.GetProperty("components").GetProperty("securitySchemes").GetProperty("Bearer");
+        Assert.Equal("http", scheme.GetProperty("type").GetString());
+        Assert.Equal("bearer", scheme.GetProperty("scheme").GetString());
+
+        // Sem a referência correta ao esquema, o requisito sai vazio e o botão Authorize não envia o token.
+        var requirement = document.RootElement.GetProperty("security")[0];
+        Assert.True(requirement.TryGetProperty("Bearer", out _));
     }
 }

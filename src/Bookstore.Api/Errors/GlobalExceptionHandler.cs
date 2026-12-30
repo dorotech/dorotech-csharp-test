@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Bookstore.Application.Auth;
 using Bookstore.Domain.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
@@ -37,6 +38,11 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             Status = StatusCodes.Status404NotFound,
             Title = "Recurso não encontrado.",
             Detail = e.Message
+        },
+        InvalidCredentialsException e => new ProblemDetails
+        {
+            Status = StatusCodes.Status401Unauthorized,
+            Title = e.Message
         },
         ConflictException e => new ProblemDetails
         {
