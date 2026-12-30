@@ -5,5 +5,9 @@ public interface IPasswordHasher
 {
     string Hash(string password);
 
-    bool Verify(string password, string passwordHash);
+    /// <summary>
+    /// Confere a senha. Com hash nulo (usuário inexistente) devolve false, mas gasta o mesmo tempo,
+    /// para que a demora da resposta não revele quais e-mails existem.
+    /// </summary>
+    bool Verify(string password, string? passwordHash);
 }

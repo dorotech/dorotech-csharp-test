@@ -20,10 +20,17 @@ public static class DependencyInjection
             .Validate(o => o.IsValid(), "Com Seed:Enabled = true, informe Seed:AdminEmail e Seed:AdminPassword.")
             .ValidateOnStart();
 
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(o => o.IsValid(), "Configure Jwt:Issuer, Jwt:Audience, Jwt:ExpirationMinutes e Jwt:Key (32 bytes ou mais).")
+            .ValidateOnStart();
+
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+        services.AddSingleton<ITokenService, JwtTokenService>();
         services.AddSingleton<DatabaseSeeder>();
         services.AddScoped<IBookRepository, BookRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
 
         services.AddDbContext<BookstoreDbContext>((provider, options) =>
         {
