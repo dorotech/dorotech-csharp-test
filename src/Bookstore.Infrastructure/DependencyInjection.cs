@@ -1,5 +1,7 @@
 using Bookstore.Application.Abstractions;
+using Bookstore.Domain.Repositories;
 using Bookstore.Infrastructure.Persistence;
+using Bookstore.Infrastructure.Persistence.Repositories;
 using Bookstore.Infrastructure.Persistence.Seed;
 using Bookstore.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +23,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
         services.AddSingleton<DatabaseSeeder>();
+        services.AddScoped<IBookRepository, BookRepository>();
 
         services.AddDbContext<BookstoreDbContext>((provider, options) =>
         {
