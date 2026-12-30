@@ -13,11 +13,12 @@ public class BookSearchTests
     private static readonly DateTimeOffset Now = new(2026, 6, 15, 0, 0, 0, TimeSpan.Zero);
 
     private readonly IBookRepository _repository = Substitute.For<IBookRepository>();
+    private readonly ListLogger<BookService> _logger = new();
     private readonly BookService _service;
 
     public BookSearchTests()
     {
-        _service = new BookService(_repository, new FixedClock(Now));
+        _service = new BookService(_repository, new FixedClock(Now), _logger);
     }
 
     private void GivenResult(int totalItems, params Book[] items)

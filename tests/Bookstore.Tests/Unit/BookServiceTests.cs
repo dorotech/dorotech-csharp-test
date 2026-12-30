@@ -13,11 +13,12 @@ public class BookServiceTests
     private static readonly DateTimeOffset Now = new(2026, 6, 15, 0, 0, 0, TimeSpan.Zero);
 
     private readonly IBookRepository _repository = Substitute.For<IBookRepository>();
+    private readonly ListLogger<BookService> _logger = new();
     private readonly BookService _service;
 
     public BookServiceTests()
     {
-        _service = new BookService(_repository, new FixedClock(Now));
+        _service = new BookService(_repository, new FixedClock(Now), _logger);
     }
 
     private static BookRequest CreateRequest(
@@ -194,6 +195,22 @@ public class BookServiceTests
         await Assert.ThrowsAsync<NotFoundException>(() => _service.DeleteAsync(Guid.NewGuid(), default));
 
         await AssertNothingSaved();
+    }
+
+    [Fact]
+    public async Task Changes_AreLoggedWithTheBookId()
+    {
+        var book = CreateBook();
+        GivenExistingBooks(book);
+
+        await _service.UpdateAsync(book.Id, CreateRequest(), default);
+        await _service.DeleteAsync(book.Id, default);
+        var created = await _service.CreateAsync(CreateRequest("Outro livro", "9786500000023"), default);
+
+        Assert.Collection(_logger.Entries,
+            e => Assert.Contains(book.Id.ToString(), e.Message),
+            e => Assert.Contains(book.Id.ToString(), e.Message),
+            e => Assert.Contains(created.Id.ToString(), e.Message));
     }
 
     private Task AssertNothingSaved()

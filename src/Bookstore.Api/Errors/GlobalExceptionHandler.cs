@@ -14,9 +14,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
     {
         var problem = CreateProblem(exception);
 
-        // Só o log recebe os detalhes de um erro inesperado; a resposta é genérica.
-        if (problem.Status == StatusCodes.Status500InternalServerError)
-            logger.LogError(exception, "Erro inesperado em {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
+        LogProblem(exception, httpContext);
 
         problem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
 
@@ -24,6 +22,28 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         await httpContext.Response.WriteAsJsonAsync(
             problem, problem.GetType(), options: null, contentType: "application/problem+json", cancellationToken);
         return true;
+    }
+
+    // Erros causados pelos dados do cliente (400 e 404) são rotina e aparecem só no log da requisição.
+    private void LogProblem(Exception exception, HttpContext httpContext)
+    {
+        switch (exception)
+        {
+            case DomainValidationException or NotFoundException or BadHttpRequestException:
+                break;
+            case ConflictException:
+                logger.LogWarning("Conflito de duplicidade: {Reason}", exception.Message);
+                break;
+            case InvalidCredentialsException:
+                // Sem o e-mail e a senha digitados, que são dados sensíveis.
+                logger.LogWarning("Falha de login vinda de {IpAddress}", httpContext.Connection.RemoteIpAddress);
+                break;
+            default:
+                // O detalhe do erro fica só no log; a resposta é genérica.
+                logger.LogError(
+                    exception, "Erro inesperado em {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
+                break;
+        }
     }
 
     private static ProblemDetails CreateProblem(Exception exception) => exception switch
@@ -49,6 +69,11 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             Status = StatusCodes.Status409Conflict,
             Title = "Livro já cadastrado.",
             Detail = e.Message
+        },
+        BadHttpRequestException e => new ProblemDetails
+        {
+            Status = e.StatusCode,
+            Title = "Requisição inválida."
         },
         _ => new ProblemDetails
         {

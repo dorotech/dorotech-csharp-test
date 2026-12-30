@@ -3,11 +3,12 @@ using Bookstore.Domain.Entities;
 using Bookstore.Domain.Exceptions;
 using Bookstore.Domain.Repositories;
 using Bookstore.Domain.Rules;
+using Microsoft.Extensions.Logging;
 
 namespace Bookstore.Application.Books;
 
 /// <summary>Casos de uso de livros: consultar, cadastrar, editar e excluir.</summary>
-public class BookService(IBookRepository repository, TimeProvider clock)
+public class BookService(IBookRepository repository, TimeProvider clock, ILogger<BookService> logger)
 {
     public async Task<PagedResponse<BookResponse>> SearchAsync(BookQuery query, CancellationToken cancellationToken)
     {
@@ -46,6 +47,8 @@ public class BookService(IBookRepository repository, TimeProvider clock)
 
         repository.Add(book);
         await repository.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation("Livro {BookId} cadastrado", book.Id);
         return BookResponse.FromEntity(book);
     }
 
@@ -60,6 +63,8 @@ public class BookService(IBookRepository repository, TimeProvider clock)
         await EnsureNotDuplicatedAsync(book, cancellationToken);
 
         await repository.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation("Livro {BookId} editado", book.Id);
         return BookResponse.FromEntity(book);
     }
 
@@ -69,6 +74,8 @@ public class BookService(IBookRepository repository, TimeProvider clock)
 
         repository.Remove(book);
         await repository.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation("Livro {BookId} excluído", book.Id);
     }
 
     // Filtro em branco é o mesmo que não filtrar.
