@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
 
-namespace Bookstore.Tests.Integration;
+namespace Bookstore.Tests.Api;
 
 /// <summary>Garante que a aplicação sobe e publica o Swagger com autenticação Bearer.</summary>
 public class SwaggerTests(ApiFactory factory) : IClassFixture<ApiFactory>

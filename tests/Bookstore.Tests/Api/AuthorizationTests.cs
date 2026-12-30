@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace Bookstore.Tests.Integration;
+namespace Bookstore.Tests.Api;
 
 /// <summary>Quem pode chamar os endpoints de escrita. Não precisa de banco: a API recusa antes de chegar nele.</summary>
 public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
