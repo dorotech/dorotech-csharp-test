@@ -1,12 +1,38 @@
+using Bookstore.Application.Common;
 using Bookstore.Domain.Entities;
 using Bookstore.Domain.Exceptions;
 using Bookstore.Domain.Repositories;
+using Bookstore.Domain.Rules;
 
 namespace Bookstore.Application.Books;
 
 /// <summary>Casos de uso de livros: consultar, cadastrar, editar e excluir.</summary>
 public class BookService(IBookRepository repository, TimeProvider clock)
 {
+    public async Task<PagedResponse<BookResponse>> SearchAsync(BookQuery query, CancellationToken cancellationToken)
+    {
+        var filter = new BookFilter
+        {
+            Title = CleanFilter(query.Title),
+            Author = CleanFilter(query.Author),
+            Isbn = string.IsNullOrWhiteSpace(query.Isbn) ? null : IsbnRules.Normalize(query.Isbn),
+            Publisher = CleanFilter(query.Publisher),
+            YearFrom = query.YearFrom,
+            YearTo = query.YearTo,
+            InStock = query.InStock
+        };
+
+        var (books, totalItems) = await repository.SearchAsync(filter, query.Page, query.PageSize, cancellationToken);
+
+        return new PagedResponse<BookResponse>
+        {
+            Items = books.Select(BookResponse.FromEntity).ToList(),
+            Page = query.Page,
+            PageSize = query.PageSize,
+            TotalItems = totalItems
+        };
+    }
+
     public async Task<BookResponse> GetByIdAsync(Guid id, CancellationToken cancellationToken)
         => BookResponse.FromEntity(await FindBookAsync(id, cancellationToken));
 
@@ -44,6 +70,10 @@ public class BookService(IBookRepository repository, TimeProvider clock)
         repository.Remove(book);
         await repository.SaveChangesAsync(cancellationToken);
     }
+
+    // Filtro em branco é o mesmo que não filtrar.
+    private static string? CleanFilter(string? text)
+        => string.IsNullOrWhiteSpace(text) ? null : TextNormalizer.CleanSpaces(text);
 
     private async Task<Book> FindBookAsync(Guid id, CancellationToken cancellationToken)
         => await repository.GetByIdAsync(id, cancellationToken)
