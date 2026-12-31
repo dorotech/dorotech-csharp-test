@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
@@ -15,7 +15,7 @@ public class TokenService(IConfiguration configuration) : ITokenService
     public (string Token, DateTime ExpiresAt) GenerateAdminToken(string username)
     {
         var key = configuration["Jwt:Key"]
-            ?? throw new InvalidOperationException("Jwt:Key nao configurada.");
+            ?? throw new InvalidOperationException("Jwt:Key não configurada.");
         var issuer = configuration["Jwt:Issuer"] ?? "Bookstore.Api";
         var audience = configuration["Jwt:Audience"] ?? "Bookstore.Clients";
         var expiresMinutes = int.TryParse(configuration["Jwt:ExpiresInMinutes"], out var m) ? m : 120;

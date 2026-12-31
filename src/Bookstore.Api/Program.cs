@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Text;
 using Bookstore.Api.Middlewares;
 using Bookstore.Api.Services;
@@ -32,14 +32,14 @@ try
     builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-    // Inversao de dependencia (SOLID)
+    // Repositórios e serviços
     builder.Services.AddScoped<IBookRepository, BookRepository>();
     builder.Services.AddScoped<IBookService, BookService>();
     builder.Services.AddSingleton<ITokenService, TokenService>();
 
-    // Autenticacao JWT Bearer
+    // Autenticação JWT Bearer
     var jwtKey = builder.Configuration["Jwt:Key"]
-        ?? throw new InvalidOperationException("Jwt:Key nao configurada.");
+        ?? throw new InvalidOperationException("Jwt:Key não configurada.");
 
     builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         .AddJwtBearer(options =>
@@ -58,7 +58,7 @@ try
 
     builder.Services.AddAuthorization();
 
-    // Swagger com suporte a Bearer Token e documentacao XML
+    // Swagger com suporte a Bearer Token e documentação XML
     builder.Services.AddSwaggerGen(options =>
     {
         options.SwaggerDoc("v1", new OpenApiInfo
@@ -99,7 +99,7 @@ try
 
     var app = builder.Build();
 
-    // Aplica migrations e popula massa de dados apenas em execucao real (nao durante dotnet ef)
+    // Aplica migrations e popula massa de dados apenas em execução real (não durante dotnet ef)
     if (!EF.IsDesignTime)
     {
         using var scope = app.Services.CreateScope();
@@ -108,10 +108,10 @@ try
         await DbSeeder.SeedAsync(db);
     }
 
-    app.UseMiddleware<ExceptionHandlingMiddleware>();
     app.UseSerilogRequestLogging();
+    app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-    // Swagger habilitado tambem fora de Development para facilitar a avaliacao via Docker
+    // Swagger habilitado também fora de Development para facilitar a avaliação via Docker
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
@@ -127,7 +127,7 @@ try
 }
 catch (Exception ex) when (ex is not HostAbortedException)
 {
-    Log.Fatal(ex, "Falha critica na inicializacao da aplicacao");
+    Log.Fatal(ex, "Falha crítica na inicialização da aplicação");
     throw;
 }
 finally

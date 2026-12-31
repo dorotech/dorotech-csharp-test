@@ -1,4 +1,4 @@
-﻿using Bookstore.Application.DTOs;
+using Bookstore.Application.DTOs;
 using Bookstore.Application.Interfaces;
 using Bookstore.Domain.Entities;
 using Bookstore.Domain.Exceptions;
@@ -39,7 +39,7 @@ public class BookService(IBookRepository repository, ILogger<BookService> logger
             request.Title, request.Author, request.Isbn, excludeId: null, ct);
 
         if (exists)
-            throw new DuplicateBookException("Ja existe um livro cadastrado com este ISBN ou com o mesmo titulo e autor.");
+            throw new DuplicateBookException("Já existe um livro cadastrado com este ISBN ou com o mesmo título e autor.");
 
         var book = new Book(
             request.Title,
@@ -62,12 +62,12 @@ public class BookService(IBookRepository repository, ILogger<BookService> logger
         var book = await repository.GetByIdAsync(id, ct)
             ?? throw new BookNotFoundException(id);
 
-        // excludeId impede acusar duplicidade contra o proprio registro durante a edicao
+        // excludeId impede acusar duplicidade contra o próprio registro durante a edição
         var exists = await repository.ExistsDuplicateAsync(
             request.Title, request.Author, request.Isbn, excludeId: id, ct);
 
         if (exists)
-            throw new DuplicateBookException("Ja existe outro livro cadastrado com este ISBN ou com o mesmo titulo e autor.");
+            throw new DuplicateBookException("Já existe outro livro cadastrado com este ISBN ou com o mesmo título e autor.");
 
         book.Update(
             request.Title,

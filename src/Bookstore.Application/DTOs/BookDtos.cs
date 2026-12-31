@@ -1,18 +1,18 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace Bookstore.Application.DTOs;
 
 /// <summary>Dados para cadastro de um novo livro.</summary>
 public record CreateBookRequest(
-    [Required(ErrorMessage = "O titulo e obrigatorio.")]
+    [Required(ErrorMessage = "O título é obrigatório.")]
     [StringLength(200, MinimumLength = 1)]
     string Title,
 
-    [Required(ErrorMessage = "O autor e obrigatorio.")]
+    [Required(ErrorMessage = "O autor é obrigatório.")]
     [StringLength(150, MinimumLength = 1)]
     string Author,
 
-    [Required(ErrorMessage = "O ISBN e obrigatorio.")]
+    [Required(ErrorMessage = "O ISBN é obrigatório.")]
     [StringLength(20, MinimumLength = 5)]
     string Isbn,
 
@@ -22,27 +22,27 @@ public record CreateBookRequest(
     [StringLength(150)]
     string Publisher,
 
-    [Range(1450, 2100, ErrorMessage = "Ano de publicacao invalido.")]
+    [Range(1450, 2100, ErrorMessage = "Ano de publicação inválido.")]
     int PublicationYear,
 
-    [Range(0, 100000, ErrorMessage = "O preco deve ser maior ou igual a zero.")]
+    [Range(0, 100000, ErrorMessage = "O preço deve ser maior ou igual a zero.")]
     decimal Price,
 
     [Range(0, 100000, ErrorMessage = "O estoque deve ser maior ou igual a zero.")]
     int StockQuantity
 );
 
-/// <summary>Dados para atualizacao de um livro existente.</summary>
+/// <summary>Dados para atualização de um livro existente.</summary>
 public record UpdateBookRequest(
-    [Required(ErrorMessage = "O titulo e obrigatorio.")]
+    [Required(ErrorMessage = "O título é obrigatório.")]
     [StringLength(200, MinimumLength = 1)]
     string Title,
 
-    [Required(ErrorMessage = "O autor e obrigatorio.")]
+    [Required(ErrorMessage = "O autor é obrigatório.")]
     [StringLength(150, MinimumLength = 1)]
     string Author,
 
-    [Required(ErrorMessage = "O ISBN e obrigatorio.")]
+    [Required(ErrorMessage = "O ISBN é obrigatório.")]
     [StringLength(20, MinimumLength = 5)]
     string Isbn,
 
@@ -52,17 +52,17 @@ public record UpdateBookRequest(
     [StringLength(150)]
     string Publisher,
 
-    [Range(1450, 2100, ErrorMessage = "Ano de publicacao invalido.")]
+    [Range(1450, 2100, ErrorMessage = "Ano de publicação inválido.")]
     int PublicationYear,
 
-    [Range(0, 100000, ErrorMessage = "O preco deve ser maior ou igual a zero.")]
+    [Range(0, 100000, ErrorMessage = "O preço deve ser maior ou igual a zero.")]
     decimal Price,
 
     [Range(0, 100000, ErrorMessage = "O estoque deve ser maior ou igual a zero.")]
     int StockQuantity
 );
 
-/// <summary>Representacao de um livro retornada pela API.</summary>
+/// <summary>Representação de um livro retornada pela API.</summary>
 public record BookResponse(
     Guid Id,
     string Title,
@@ -77,7 +77,7 @@ public record BookResponse(
     DateTime? UpdatedAt
 );
 
-/// <summary>Parametros opcionais de filtro e paginacao na listagem.</summary>
+/// <summary>Parâmetros opcionais de filtro e paginação na listagem.</summary>
 public record BookQueryParams(
     string? Title = null,
     string? Author = null,
@@ -87,7 +87,7 @@ public record BookQueryParams(
     int PageSize = 10
 );
 
-/// <summary>Envelope padrao para respostas paginadas.</summary>
+/// <summary>Envelope padrão para respostas paginadas.</summary>
 public record PagedResult<T>(
     IReadOnlyList<T> Items,
     int Page,

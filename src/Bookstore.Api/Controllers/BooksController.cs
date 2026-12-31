@@ -1,4 +1,4 @@
-﻿using Bookstore.Application.DTOs;
+using Bookstore.Application.DTOs;
 using Bookstore.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +9,7 @@ namespace Bookstore.Api.Controllers;
 [Route("api/[controller]")]
 public class BooksController(IBookService bookService) : ControllerBase
 {
-    /// <summary>Lista os livros ordenados de forma ascendente pelo titulo, com suporte a filtros e paginacao.</summary>
+    /// <summary>Lista os livros ordenados de forma ascendente pelo título, com suporte a filtros e paginação.</summary>
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType(typeof(PagedResult<BookResponse>), StatusCodes.Status200OK)]
@@ -19,7 +19,7 @@ public class BooksController(IBookService bookService) : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>Consulta os detalhes de um livro especifico pelo ID.</summary>
+    /// <summary>Consulta os detalhes de um livro específico pelo ID.</summary>
     [HttpGet("{id:guid}")]
     [AllowAnonymous]
     [ProducesResponseType(typeof(BookResponse), StatusCodes.Status200OK)]

@@ -1,17 +1,17 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Bookstore.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bookstore.Api.Controllers;
 
-/// <summary>Credenciais de autenticacao do administrador.</summary>
+/// <summary>Credenciais de autenticação do administrador.</summary>
 public record LoginRequest(
     [Required] string Username,
     [Required] string Password
 );
 
-/// <summary>Token JWT retornado apos autenticacao bem-sucedida.</summary>
+/// <summary>Token JWT retornado após autenticação bem-sucedida.</summary>
 public record LoginResponse(
     string AccessToken,
     string TokenType,
@@ -38,8 +38,8 @@ public class AuthController(
 
         if (request.Username != expectedUser || request.Password != expectedPass)
         {
-            logger.LogWarning("Tentativa de login invalida para o usuario {Username}", request.Username);
-            return Unauthorized(new { message = "Usuario ou senha invalidos." });
+            logger.LogWarning("Tentativa de login inválida para o usuário {Username}", request.Username);
+            return Unauthorized(new { message = "Usuário ou senha inválidos." });
         }
 
         var (token, expiresAt) = tokenService.GenerateAdminToken(request.Username);
